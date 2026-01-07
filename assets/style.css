@@ -1,0 +1,347 @@
+/* WhatsApp Chat Plugin Styles */
+
+/* Chat Button */
+#whatsapp-chat-button {
+    position: fixed;
+    z-index: 9999;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#whatsapp-chat-button.whatsapp-chat-bottom-right {
+    bottom: 20px;
+    right: 20px;
+}
+
+#whatsapp-chat-button.whatsapp-chat-bottom-left {
+    bottom: 20px;
+    left: 20px;
+}
+
+#whatsapp-chat-button.whatsapp-chat-top-right {
+    top: 20px;
+    right: 20px;
+}
+
+#whatsapp-chat-button.whatsapp-chat-top-left {
+    top: 20px;
+    left: 20px;
+}
+
+.whatsapp-chat-icon {
+    width: 60px;
+    height: 60px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+    transition: all 0.3s ease;
+    color: white;
+}
+
+.whatsapp-chat-icon:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(37, 211, 102, 0.6);
+}
+
+.whatsapp-chat-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+/* Tooltip */
+.whatsapp-chat-tooltip {
+    position: absolute;
+    background: #333;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+#whatsapp-chat-button.whatsapp-chat-bottom-right .whatsapp-chat-tooltip,
+#whatsapp-chat-button.whatsapp-chat-top-right .whatsapp-chat-tooltip {
+    right: 70px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+#whatsapp-chat-button.whatsapp-chat-bottom-left .whatsapp-chat-tooltip,
+#whatsapp-chat-button.whatsapp-chat-top-left .whatsapp-chat-tooltip {
+    left: 70px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+#whatsapp-chat-button:hover .whatsapp-chat-tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Chat Window */
+#whatsapp-chat-window {
+    position: fixed;
+    z-index: 10000;
+    width: 350px;
+    max-width: 90vw;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.8);
+    transition: all 0.3s ease;
+}
+
+#whatsapp-chat-window.show {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+.whatsapp-chat-window-bottom-right {
+    bottom: 90px;
+    right: 20px;
+}
+
+.whatsapp-chat-window-bottom-left {
+    bottom: 90px;
+    left: 20px;
+}
+
+.whatsapp-chat-window-top-right {
+    top: 90px;
+    right: 20px;
+}
+
+.whatsapp-chat-window-top-left {
+    top: 90px;
+    left: 20px;
+}
+
+.whatsapp-chat-header {
+    background: #25D366;
+    color: white;
+    padding: 16px 20px;
+    border-radius: 12px 12px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.whatsapp-chat-header-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.whatsapp-admin-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.whatsapp-admin-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.whatsapp-admin-avatar .default-avatar {
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 16px;
+    color: white;
+}
+
+.whatsapp-admin-info h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.whatsapp-status {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: 2px;
+    display: block;
+}
+
+.whatsapp-chat-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+}
+
+.whatsapp-chat-close:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.whatsapp-chat-body {
+    padding: 20px;
+}
+
+.whatsapp-chat-message {
+    background: #f0f0f0;
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    color: #333;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.whatsapp-message-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.whatsapp-message-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.whatsapp-message-avatar .default-avatar-small {
+    width: 100%;
+    height: 100%;
+    background: #25D366;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 12px;
+    color: white;
+}
+
+.whatsapp-message-content {
+    flex: 1;
+}
+
+.whatsapp-message-text {
+    margin-bottom: 4px;
+    line-height: 1.4;
+}
+
+.whatsapp-message-time {
+    font-size: 11px;
+    color: #666;
+    opacity: 0.7;
+}
+
+.whatsapp-chat-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.whatsapp-chat-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    resize: vertical;
+    min-height: 80px;
+    box-sizing: border-box;
+}
+
+.whatsapp-chat-input:focus {
+    outline: none;
+    border-color: #25D366;
+}
+
+.whatsapp-chat-send {
+    background: #25D366;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+}
+
+.whatsapp-chat-send:hover {
+    background: #20b358;
+}
+
+.whatsapp-chat-send:active {
+    transform: scale(0.98);
+}
+
+.whatsapp-chat-send svg {
+    flex-shrink: 0;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    #whatsapp-chat-window {
+        width: calc(100vw - 40px);
+        left: 20px !important;
+        right: 20px !important;
+    }
+
+    .whatsapp-chat-window-bottom-right,
+    .whatsapp-chat-window-bottom-left {
+        bottom: 90px;
+    }
+
+    .whatsapp-chat-window-top-right,
+    .whatsapp-chat-window-top-left {
+        top: 90px;
+    }
+}
+
+/* Animation pulse effect */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+    }
+    50% {
+        box-shadow: 0 4px 12px rgba(37, 211, 102, 0.8);
+    }
+    100% {
+        box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+    }
+}
+
+#whatsapp-chat-button .whatsapp-chat-icon {
+    animation: pulse 2s infinite;
+}
